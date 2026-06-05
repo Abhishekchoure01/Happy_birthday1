@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 Happy Birthday, My Love!</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 8rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    /* === 3D Rotating Cake === */
+    .cake-scene {
+      perspective: 900px;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .cake-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: cubeRotate 12s linear infinite;
+    }
+
+    .cake-face {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 2px solid rgba(232, 160, 191, 0.25);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 6, 18, 0.6);
+      backdrop-filter: blur(6px);
+      box-shadow: inset 0 0 40px rgba(232, 160, 191, 0.08), 0 0 20px rgba(192, 132, 252, 0.15);
+    }
+
+    .cake-face img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(232, 160, 191, 0.5));
+    }
+
+    .cake-face:nth-child(1) { transform: rotateY(  0deg) translateZ(90px); }
+    .cake-face:nth-child(2) { transform: rotateY( 90deg) translateZ(90px); }
+    .cake-face:nth-child(3) { transform: rotateY(180deg) translateZ(90px); }
+    .cake-face:nth-child(4) { transform: rotateY(270deg) translateZ(90px); }
+    .cake-face:nth-child(5) { transform: rotateX( 90deg) translateZ(90px); }
+    .cake-face:nth-child(6) { transform: rotateX(-90deg) translateZ(90px); }
+
+    @keyframes cubeRotate {
+      0%   { transform: rotateX(-15deg) rotateY(0deg); }
+      100% { transform: rotateX(-15deg) rotateY(360deg); }
+    }
+
+    /* === Animated Heading === */
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+      perspective: 800px;
+    }
+
+    .hero-title .letter {
+      display: inline-block;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      transform: translateY(40px) rotateX(-40deg);
+      animation: letterReveal 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+
+    .hero-title .letter.space {
+      width: 0.35em;
+    }
+
+    @keyframes letterReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+      }
+    }
+
+    /* === Sub-heading === */
+    .hero-sub {
+      font-family: var(--font-script);
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: var(--color-primary-light);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease 2.2s forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(25px); }
+    }
+
+    /* === Hero Buttons === */
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease 2.6s forwards;
+    }
+
+    /* === Canvas for hearts/sparkles === */
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ===== COUNTDOWN / AGE SECTION ===== */
+    .countdown-section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .countdown-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      margin-bottom: 2.5rem;
+    }
+
+    .age-counter {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .age-box {
+      background: var(--color-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--color-glass-border);
+      border-radius: 20px;
+      padding: 1.8rem 2.2rem;
+      min-width: 120px;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .age-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1px;
+      background: var(--gradient-main);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .age-box:hover::before { opacity: 1; }
+
+    .age-box:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 12px 40px rgba(232, 160, 191, 0.2);
+    }
+
+    .age-number {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .age-label {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .countdown-message {
+      font-family: var(--font-script);
+      font-size: 1.3rem;
+      color: var(--color-primary-light);
+      margin-top: 1rem;
+    }
+
+    /* ===== CURSOR TRAIL ===== */
+    .cursor-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      animation: cursorSparkleAnim 0.8s ease-out forwards;
+    }
+
+    @keyframes cursorSparkleAnim {
+      0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0) translate(var(--dx), var(--dy));
+        opacity: 0;
+      }
+    }
+
+    /* ===== CONFETTI ===== */
+    .confetti-piece {
+      border-radius: 3px;
+    }
+
+    /* ===== PARTICLES CANVAS ===== */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== PAGE GLOW ACCENTS ===== */
+    .glow-line {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), var(--color-secondary), transparent);
+      opacity: 0.4;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .cake-scene {
+        width: 130px;
+        height: 130px;
+      }
+      .cake-face {
+        width: 130px;
+        height: 130px;
+      }
+      .cake-face:nth-child(1) { transform: rotateY(  0deg) translateZ(65px); }
+      .cake-face:nth-child(2) { transform: rotateY( 90deg) translateZ(65px); }
+      .cake-face:nth-child(3) { transform: rotateY(180deg) translateZ(65px); }
+      .cake-face:nth-child(4) { transform: rotateY(270deg) translateZ(65px); }
+      .cake-face:nth-child(5) { transform: rotateX( 90deg) translateZ(65px); }
+      .cake-face:nth-child(6) { transform: rotateX(-90deg) translateZ(65px); }
+
+      @keyframes cubeRotate {
+        0%   { transform: rotateX(-15deg) rotateY(0deg); }
+        100% { transform: rotateX(-15deg) rotateY(360deg); }
+      }
+
+      .age-box { min-width: 100px; padding: 1.3rem 1.5rem; }
+      .age-number { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; align-items: center; }
+      .age-counter { gap: 1rem; }
+      .age-box { min-width: 85px; padding: 1rem 1.2rem; }
+      .age-number { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== LOADER ===== -->
+  <div class="loader" id="loader">
+    <div class="loader-heart">💖</div>
+    <div class="loader-text">Loading something special...</div>
+  </div>
+
+  <!-- ===== PAGE TRANSITION ===== -->
+  <div class="page-transition" id="page-transition"></div>
+
+  <!-- ===== BACKGROUND ORBS ===== -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- ===== PARTICLES CANVAS ===== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="navbar">
+    <a href="index.html" class="nav-logo">✨ Forever</a>
+    <div class="hamburger" id="hamburger" aria-label="Menu toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <a href="index.html" class="active">Home</a>
+    <a href="wishes.html">Wishes</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="memories.html">Memories</a>
+    <a href="surprise.html">Surprise</a>
+  </nav>
+
+  <!-- ===== FLOATING HEARTS ===== -->
+  <div class="floating-hearts" id="floating-hearts"></div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- 3D Rotating Cake -->
+    <div class="cake-scene reveal">
+      <div class="cake-cube">
+        <div class="cake-face"><img src="images/cake.png" alt="Birthday Cake" /></div>
+        <div class="cake-face"><img src="images/cake.png" alt="Birthday Cake" /></div>
+        <div class="cake-face"><img src="images/cake.png" alt="Birthday Cake" /></div>
+        <div class="cake-face"><img src="images/cake.png" alt="Birthday Cake" /></div>
+        <div class="cake-face"><img src="images/cake.png" alt="Birthday Cake" /></div>
+        <div class="cake-face"><img src="images/cake.png" alt="Birthday Cake" /></div>
+      </div>
+    </div>
+
+    <!-- Animated Heading -->
+    <h1 class="hero-title" id="hero-title"></h1>
+
+    <!-- Sub-heading -->
+    <p class="hero-sub">To the most amazing person in my world ✨</p>
+
+    <!-- Buttons -->
+    <div class="hero-btns">
+      <a href="wishes.html" class="btn btn-primary">Open Your Card 💌</a>
+      <a href="surprise.html" class="btn btn-outline">See Surprises 🎁</a>
+    </div>
+
+    <div class="glow-line"></div>
+  </section>
+
+  <!-- ===== COUNTDOWN / AGE SECTION ===== -->
+  <section class="countdown-section" id="countdown-section">
+    <h2 class="countdown-title gradient-text reveal">Another Year of Being Absolutely Wonderful</h2>
+
+    <div class="age-counter reveal reveal-delay-2">
+      <div class="age-box">
+        <div class="age-number" id="age-years">0</div>
+        <div class="age-label">Years</div>
+      </div>
+      <div class="age-box">
+        <div class="age-number" id="age-months">0</div>
+        <div class="age-label">Months</div>
+      </div>
+      <div class="age-box">
+        <div class="age-number" id="age-days">0</div>
+        <div class="age-label">Days</div>
+      </div>
+      <div class="age-box">
+        <div class="age-number" id="age-hours">0</div>
+        <div class="age-label">Hours</div>
+      </div>
+    </div>
+
+    <p class="countdown-message reveal reveal-delay-3">
+      …of laughter, love, and unforgettable moments 💕
+    </p>
+
+    <div class="glow-line"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- INLINE JAVASCRIPT                                             -->
+  <!-- ============================================================ -->
+  <script>
+    /* =========================================
+       1. LOADER & POST-LOAD CONFETTI
+       ========================================= */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        burstConfetti();
+      }, 2000);
+    });
+
+    /* =========================================
+       2. LETTER-BY-LETTER HERO TITLE
+       ========================================= */
+    (() => {
+      const title = 'Happy Birthday';
+      const el = document.getElementById('hero-title');
+      title.split('').forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'letter' + (ch === ' ' ? ' space' : '');
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        span.style.animationDelay = `${1.4 + i * 0.06}s`;
+        el.appendChild(span);
+      });
+    })();
+
+    /* =========================================
+       3. 3D TILT EFFECT ON HEADING
+       ========================================= */
+    (() => {
+      const hero = document.getElementById('hero');
+      const title = document.getElementById('hero-title');
+      hero.addEventListener('mousemove', e => {
+        const rect = hero.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        title.style.transform =
+          `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+      });
+      hero.addEventListener('mouseleave', () => {
+        title.style.transition = 'transform 0.6s ease';
+        title.style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
+        setTimeout(() => (title.style.transition = ''), 600);
+      });
+    })();
+
+    /* =========================================
+       4. HERO CANVAS – Hearts & Sparkles
+       ========================================= */
+    (() => {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H;
+      const particles = [];
+      const TOTAL = 55;
+
+      function resize() {
+        const sec = document.getElementById('hero');
+        W = canvas.width = sec.offsetWidth;
+        H = canvas.height = sec.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function rnd(a, b) { return Math.random() * (b - a) + a; }
+
+      class Particle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = rnd(0, W);
+          this.y = rnd(0, H);
+          this.size = rnd(2, 6);
+          this.speedX = rnd(-0.3, 0.3);
+          this.speedY = rnd(-0.6, -0.15);
+          this.opacity = rnd(0.15, 0.55);
+          this.type = Math.random() > 0.6 ? 'heart' : 'sparkle';
+          this.life = rnd(200, 500);
+          this.age = 0;
+          this.hue = rnd(310, 360);
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.age++;
+          if (this.age > this.life || this.y < -20 || this.x < -20 || this.x > W + 20) this.reset();
+        }
+        draw() {
+          const fade = 1 - this.age / this.life;
+          ctx.globalAlpha = this.opacity * fade;
+          if (this.type === 'heart') {
+            this.drawHeart();
+          } else {
+            this.drawSparkle();
+          }
+          ctx.globalAlpha = 1;
+        }
+        drawHeart() {
+          const s = this.size;
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.fillStyle = `hsla(${this.hue}, 80%, 72%, 1)`;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.4);
+          ctx.bezierCurveTo(-s, -s * 0.3, -s * 0.4, -s, 0, -s * 0.4);
+          ctx.bezierCurveTo(s * 0.4, -s, s, -s * 0.3, 0, s * 0.4);
+          ctx.fill();
+          ctx.restore();
+        }
+        drawSparkle() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.fillStyle = `hsla(45, 100%, 78%, 1)`;
+          const r = this.size * 0.7;
+          for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, r, r * 0.25, (Math.PI / 4) * i, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      for (let i = 0; i < TOTAL; i++) particles.push(new Particle());
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    /* =========================================
+       5. CONFETTI BURST
+       ========================================= */
+    function burstConfetti() {
+      const colors = [
+        '#e8a0bf', '#c084fc', '#fbbf24', '#fb7185',
+        '#818cf8', '#f5c6d0', '#d4a843', '#34d399'
+      ];
+      const shapes = ['square', 'circle', 'strip'];
+      for (let i = 0; i < 120; i++) {
+        const el = document.createElement('div');
+        el.classList.add('confetti-piece');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        const size = Math.random() * 8 + 6;
+        el.style.width = shape === 'strip' ? `${size * 0.4}px` : `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.background = color;
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.borderRadius = shape === 'circle' ? '50%' : shape === 'strip' ? '2px' : '2px';
+        el.style.animationDuration = `${Math.random() * 2 + 2}s`;
+        el.style.animationDelay = `${Math.random() * 0.6}s`;
+        el.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4000);
+      }
+    }
+
+    /* =========================================
+       6. FLOATING HEARTS (DOM)
+       ========================================= */
+    (() => {
+      const container = document.getElementById('floating-hearts');
+      const emojis = ['💗', '💖', '💕', '✨', '🌸', '💫', '🩷'];
+      for (let i = 0; i < 14; i++) {
+        const span = document.createElement('span');
+        span.className = 'heart';
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.fontSize = `${Math.random() * 1.2 + 0.8}rem`;
+        span.style.animationDelay = `${Math.random() * 8}s`;
+        span.style.animationDuration = `${Math.random() * 4 + 6}s`;
+        container.appendChild(span);
+      }
+    })();
+
+    /* =========================================
+       7. PARTICLES CANVAS (Background)
+       ========================================= */
+    (() => {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H;
+      const dots = [];
+      const COUNT = 70;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function rnd(a, b) { return Math.random() * (b - a) + a; }
+
+      for (let i = 0; i < COUNT; i++) {
+        dots.push({
+          x: rnd(0, W), y: rnd(0, H),
+          r: rnd(1, 2.5),
+          dx: rnd(-0.25, 0.25),
+          dy: rnd(-0.25, 0.25),
+          o: rnd(0.15, 0.45),
+          hue: rnd(280, 350)
+        });
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, W, H);
+        dots.forEach(d => {
+          d.x += d.dx; d.y += d.dy;
+          if (d.x < 0) d.x = W; if (d.x > W) d.x = 0;
+          if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${d.hue}, 70%, 70%, ${d.o})`;
+          ctx.fill();
+        });
+
+        // draw lines between nearby particles
+        for (let i = 0; i < dots.length; i++) {
+          for (let j = i + 1; j < dots.length; j++) {
+            const dx = dots[i].x - dots[j].x;
+            const dy = dots[i].y - dots[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(dots[i].x, dots[i].y);
+              ctx.lineTo(dots[j].x, dots[j].y);
+              ctx.strokeStyle = `rgba(232,160,191,${0.08 * (1 - dist / 130)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    /* =========================================
+       8. COUNTDOWN / AGE COUNTER
+       ========================================= */
+    (() => {
+      // Set the birthday date (adjust this as needed)
+      const birthday = new Date();
+      birthday.setHours(0, 0, 0, 0);
+
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 1);
+      const diff = now - startOfYear;
+
+      const years = now.getFullYear() - 2000;   // Placeholder birth year
+      const months = now.getMonth();
+      const days = now.getDate();
+      const hours = now.getHours();
+
+      function animateCounter(el, target) {
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 40));
+        const interval = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(interval); }
+          el.textContent = current;
+        }, 40);
+      }
+
+      // Wait for loader to hide
+      setTimeout(() => {
+        animateCounter(document.getElementById('age-years'), years);
+        animateCounter(document.getElementById('age-months'), months);
+        animateCounter(document.getElementById('age-days'), days);
+        animateCounter(document.getElementById('age-hours'), hours);
+      }, 2400);
+    })();
+
+    /* =========================================
+       9. SCROLL REVEAL (IntersectionObserver)
+       ========================================= */
+    (() => {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+
+    /* =========================================
+       10. CURSOR TRAIL SPARKLES
+       ========================================= */
+    (() => {
+      const colors = ['#e8a0bf', '#c084fc', '#fbbf24', '#fb7185', '#f5c6d0', '#818cf8'];
+      let throttle = 0;
+
+      document.addEventListener('mousemove', e => {
+        if (Date.now() - throttle < 50) return;
+        throttle = Date.now();
+
+        const sparkle = document.createElement('div');
+        sparkle.className = 'cursor-sparkle';
+        const size = Math.random() * 6 + 3;
+        const dx = (Math.random() - 0.5) * 40;
+        const dy = (Math.random() - 0.5) * 40;
+        sparkle.style.cssText = `
+          left:${e.clientX - size / 2}px;
+          top:${e.clientY - size / 2}px;
+          width:${size}px;
+          height:${size}px;
+          background:${colors[Math.floor(Math.random() * colors.length)]};
+          --dx:${dx}px;
+          --dy:${dy}px;
+          box-shadow: 0 0 ${size * 2}px ${colors[Math.floor(Math.random() * colors.length)]};
+        `;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 800);
+      });
+    })();
+
+    /* =========================================
+       11. NAV – Scroll Shadow & Page Transition
+       ========================================= */
+    (() => {
+      const nav = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+          nav.style.background = 'rgba(10, 6, 18, 0.95)';
+          nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+        } else {
+          nav.style.background = 'rgba(10, 6, 18, 0.8)';
+          nav.style.boxShadow = 'none';
+        }
+      });
+
+      // Page-transition effect on nav links
+      document.querySelectorAll('.nav a:not(.nav-logo)').forEach(link => {
+        link.addEventListener('click', e => {
+          if (link.getAttribute('href') === 'index.html') return;
+          e.preventDefault();
+          const target = link.getAttribute('href');
+          const overlay = document.getElementById('page-transition');
+          overlay.classList.add('active');
+          setTimeout(() => (window.location.href = target), 500);
+        });
+      });
+    })();
+
+    /* =========================================
+       12. HAMBURGER MENU (mobile)
+       ========================================= */
+    (() => {
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('navbar');
+      hamburger.addEventListener('click', () => {
+        nav.classList.toggle('open');
+      });
+    })();
+  </script>
+</body>
+</html>

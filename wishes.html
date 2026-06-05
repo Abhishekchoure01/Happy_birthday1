@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Wishes 💕</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ============================================
+       Wishes Page — Specific Styles
+       ============================================ */
+
+    /* === Hero Section === */
+    .wishes-hero {
+      text-align: center;
+      padding-top: 10rem;
+      padding-bottom: 4rem;
+    }
+
+    .wishes-hero h1 {
+      font-size: 4rem;
+      font-family: var(--font-display);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .wishes-hero h1::after {
+      content: '✨';
+      position: absolute;
+      top: -10px;
+      right: -40px;
+      font-size: 1.5rem;
+      animation: sparkleFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(-10px) rotate(15deg); opacity: 0.6; }
+    }
+
+    .wishes-hero .subtitle {
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      color: var(--color-text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* === Flip Cards Grid === */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      width: 100%;
+      padding: 2rem;
+      margin: 0 auto;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 380px;
+    }
+
+    .flip-card-front {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .flip-card-front .card-emoji {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 4px 15px rgba(0,0,0,0.3));
+      animation: emojiPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes emojiPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .flip-card-front .card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      margin-bottom: 0.5rem;
+    }
+
+    .flip-card-front .card-hint {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .flip-card-front .card-hint::before {
+      content: '👆';
+      font-size: 0.9rem;
+    }
+
+    .flip-card-back {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.5rem;
+      background: var(--color-bg-medium);
+      border: 1px solid var(--color-glass-border);
+    }
+
+    .flip-card-back .wish-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .flip-card-back .wish-text {
+      font-family: var(--font-script);
+      font-size: 1.25rem;
+      color: var(--color-primary-light);
+      line-height: 1.8;
+    }
+
+    .flip-card-back .wish-signature {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
+    /* Card gradient themes */
+    .card-pink { background: linear-gradient(135deg, #f472b6, #ec4899, #db2777); }
+    .card-purple { background: linear-gradient(135deg, #a78bfa, #8b5cf6, #7c3aed); }
+    .card-gold { background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706); }
+    .card-rose { background: linear-gradient(135deg, #fb7185, #f43f5e, #e11d48); }
+    .card-blue-purple { background: linear-gradient(135deg, #818cf8, #6366f1, #8b5cf6); }
+    .card-warm { background: linear-gradient(135deg, #fb923c, #f472b6, #c084fc); }
+
+    /* Card shimmer overlay */
+    .flip-card-front::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.1) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* Card floating decoration dots */
+    .flip-card-front::after {
+      content: '•  •  •';
+      position: absolute;
+      bottom: 1rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    /* === Section Titles === */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-family: var(--font-display);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      font-family: var(--font-script);
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gradient-main);
+      border-radius: 2px;
+      margin: 1rem auto 0;
+    }
+
+    /* === Interactive 3D Birthday Card === */
+    .birthday-card-section {
+      padding: 6rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .greeting-card-wrapper {
+      perspective: 1500px;
+      width: 600px;
+      height: 400px;
+      margin: 3rem auto;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .greeting-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .greeting-card-inside {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a0a2e 0%, #16082b 50%, #0d0520 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(232, 160, 191, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .greeting-card-inside::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(232,160,191,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .greeting-card-inside .inside-emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.6s ease 0.4s;
+    }
+
+    .greeting-card-inside .inside-message {
+      font-family: var(--font-script);
+      font-size: 1.6rem;
+      color: var(--color-primary-light);
+      line-height: 2;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease 0.6s;
+    }
+
+    .greeting-card-inside .inside-footer {
+      font-family: var(--font-script);
+      font-size: 1.1rem;
+      color: var(--color-accent);
+      margin-top: 1.5rem;
+      opacity: 0;
+      transition: all 0.6s ease 0.9s;
+    }
+
+    .greeting-card-cover {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e8a0bf 0%, #c084fc 50%, #818cf8 100%);
+      border-radius: 20px;
+      transform-origin: left center;
+      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 5px 5px 30px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+
+    .greeting-card-cover::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%, rgba(255,255,255,0.05) 100%);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .greeting-card-cover .cover-emoji {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 4px 15px rgba(0,0,0,0.2));
+    }
+
+    .greeting-card-cover .cover-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .greeting-card-cover .cover-subtitle {
+      font-family: var(--font-script);
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.85);
+      margin-top: 0.5rem;
+    }
+
+    .greeting-card-cover .cover-hint {
+      position: absolute;
+      bottom: 1.5rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .greeting-card.opened .greeting-card-cover {
+      transform: rotateY(-160deg);
+      box-shadow: -5px 5px 30px rgba(0,0,0,0.2);
+    }
+
+    .greeting-card.opened .inside-emoji {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .greeting-card.opened .inside-message {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .greeting-card.opened .inside-footer {
+      opacity: 1;
+    }
+
+    /* Sparkle container for greeting card */
+    .card-sparkles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .card-sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleExpand {
+      0% { transform: scale(0); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.8; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* === Write Your Wish Section === */
+    .wish-section {
+      padding: 6rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wish-form-container {
+      max-width: 650px;
+      width: 100%;
+      margin: 2rem auto 0;
+    }
+
+    .wish-form {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-form::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(232,160,191,0.3), rgba(192,132,252,0.1), rgba(129,140,248,0.3));
+      z-index: -1;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      padding: 1px;
+    }
+
+    .wish-form label {
+      font-family: var(--font-script);
+      font-size: 1.3rem;
+      color: var(--color-primary-light);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 160px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--color-text);
+      resize: vertical;
+      outline: none;
+      transition: var(--transition-smooth);
+      line-height: 1.7;
+    }
+
+    .wish-textarea::placeholder {
+      color: rgba(168, 156, 200, 0.5);
+      font-style: italic;
+    }
+
+    .wish-textarea:focus {
+      border-color: rgba(232, 160, 191, 0.4);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 30px rgba(232, 160, 191, 0.1);
+    }
+
+    .wish-name-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.9rem 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-text);
+      outline: none;
+      transition: var(--transition-smooth);
+      margin-top: 1rem;
+    }
+
+    .wish-name-input::placeholder {
+      color: rgba(168, 156, 200, 0.5);
+    }
+
+    .wish-name-input:focus {
+      border-color: rgba(232, 160, 191, 0.4);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 20px rgba(232, 160, 191, 0.08);
+    }
+
+    .wish-submit-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .wish-submit-btn {
+      background: var(--gradient-main);
+      color: white;
+      border: none;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 20px rgba(232, 160, 191, 0.4);
+    }
+
+    .wish-submit-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 35px rgba(232, 160, 191, 0.6);
+    }
+
+    .wish-submit-btn:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    .wish-submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .wish-submit-btn:hover::before {
+      left: 100%;
+    }
+
+    .wish-submit-btn .btn-sparkle {
+      font-size: 1.1rem;
+    }
+
+    /* Wish Bubbles */
+    .wish-bubbles-container {
+      max-width: 650px;
+      width: 100%;
+      margin: 3rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .wish-bubble {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      animation: bubbleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      opacity: 0;
+      transform: translateY(30px) scale(0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-bubble::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gradient-main);
+      border-radius: 4px 0 0 4px;
+    }
+
+    @keyframes bubbleIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .wish-bubble .bubble-text {
+      font-size: 1rem;
+      color: var(--color-text);
+      line-height: 1.7;
+    }
+
+    .wish-bubble .bubble-author {
+      font-family: var(--font-script);
+      font-size: 1rem;
+      color: var(--color-primary);
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .wish-bubble .bubble-time {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Floating emoji bubbles */
+    .floating-emoji-bubble {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: emojiFloat 3s ease-out forwards;
+    }
+
+    @keyframes emojiFloat {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(0.5) rotate(30deg);
+      }
+    }
+
+    /* === Responsive Adjustments === */
+    @media (max-width: 768px) {
+      .wishes-hero h1 { font-size: 2.5rem; }
+      .wishes-hero h1::after { right: -25px; font-size: 1rem; }
+      .wishes-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; padding: 1rem; }
+      .flip-card { height: 340px; }
+      .greeting-card-wrapper { width: 90vw; max-width: 500px; height: 320px; }
+      .greeting-card-cover .cover-title { font-size: 1.5rem; }
+      .greeting-card-inside .inside-message { font-size: 1.2rem; }
+      .wish-form { padding: 1.8rem; }
+    }
+
+    @media (max-width: 480px) {
+      .wishes-hero h1 { font-size: 2rem; }
+      .wishes-grid { grid-template-columns: 1fr; }
+      .flip-card { height: 320px; }
+      .greeting-card-wrapper { height: 280px; }
+      .greeting-card-cover .cover-emoji { font-size: 3rem; }
+      .greeting-card-cover .cover-title { font-size: 1.2rem; }
+      .greeting-card-inside .inside-message { font-size: 1rem; line-height: 1.7; }
+      .wish-form { padding: 1.5rem; }
+      .wish-submit-btn { padding: 0.9rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-heart">💌</div>
+    <div class="loader-text">Gathering wishes...</div>
+  </div>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition" id="page-transition"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <a href="index.html" class="nav-logo">💕 Forever</a>
+    <a href="index.html">Home</a>
+    <a href="wishes.html" class="active">Wishes</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="memories.html">Memories</a>
+    <a href="surprise.html">Surprise</a>
+  </nav>
+
+  <!-- Background Orbs -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Floating Hearts -->
+  <div class="floating-hearts" id="floating-hearts"></div>
+
+  <!-- Particles Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="wishes-hero section" id="hero">
+    <h1 class="gradient-text reveal">Birthday Wishes</h1>
+    <p class="subtitle reveal reveal-delay-1">Every wish is wrapped in love 💖</p>
+  </section>
+
+  <!-- ===== FLIP CARDS SECTION ===== -->
+  <section class="section" id="wishes-cards" style="padding-top: 2rem;">
+    <div class="section-title reveal">
+      <h2 class="gradient-text">Wishes From The Heart</h2>
+      <p>Tap each card to reveal a special message</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="wishes-grid">
+
+      <!-- Card 1 — Pink -->
+      <div class="flip-card reveal reveal-delay-1" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front card-pink">
+            <div class="card-emoji">🎂</div>
+            <div class="card-title">Happy Birthday</div>
+            <div class="card-hint">Tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="wish-icon">💗</div>
+            <div class="wish-text">
+              On your special day, I wish you all the love your heart can hold, 
+              all the joy your smile can show, and all the dreams your soul can carry. 
+              Happy Birthday, my love!
+            </div>
+            <div class="wish-signature">— with all my heart</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Purple -->
+      <div class="flip-card reveal reveal-delay-2" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front card-purple">
+            <div class="card-emoji">🌟</div>
+            <div class="card-title">You Shine Bright</div>
+            <div class="card-hint">Tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="wish-icon">✨</div>
+            <div class="wish-text">
+              You light up every room you walk into and every heart you touch. 
+              May this new year of your life be as radiant and magical as you are. 
+              The world is brighter because of you!
+            </div>
+            <div class="wish-signature">— forever yours</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Gold -->
+      <div class="flip-card reveal reveal-delay-3" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front card-gold">
+            <div class="card-emoji">👑</div>
+            <div class="card-title">Born To Be Loved</div>
+            <div class="card-hint">Tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="wish-icon">👑</div>
+            <div class="wish-text">
+              You deserve a crown for the way you make everyone around you 
+              feel special. Today, the world celebrates you — and I celebrate 
+              every moment I get to spend with you. Happy Birthday, Queen!
+            </div>
+            <div class="wish-signature">— your biggest admirer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 — Rose -->
+      <div class="flip-card reveal reveal-delay-1" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front card-rose">
+            <div class="card-emoji">🌹</div>
+            <div class="card-title">A Rose For You</div>
+            <div class="card-hint">Tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="wish-icon">🌹</div>
+            <div class="wish-text">
+              Like a rose that blooms with grace, you bring beauty to every 
+              moment and warmth to every soul. May your birthday be filled 
+              with as much love as you give to others every single day.
+            </div>
+            <div class="wish-signature">— endlessly devoted</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 — Blue-Purple -->
+      <div class="flip-card reveal reveal-delay-2" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front card-blue-purple">
+            <div class="card-emoji">🦋</div>
+            <div class="card-title">Beautiful Soul</div>
+            <div class="card-hint">Tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="wish-icon">🦋</div>
+            <div class="wish-text">
+              Your soul is as beautiful as a butterfly dancing through a 
+              field of flowers. May this birthday bring you new wings 
+              to chase every dream and new winds to carry you higher!
+            </div>
+            <div class="wish-signature">— always &amp; forever</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 — Warm -->
+      <div class="flip-card reveal reveal-delay-3" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front card-warm">
+            <div class="card-emoji">💫</div>
+            <div class="card-title">Wish Upon A Star</div>
+            <div class="card-hint">Tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="wish-icon">💫</div>
+            <div class="wish-text">
+              If I could gather all the stars in the sky, I'd spell out 
+              your name — because you deserve to shine for the whole universe 
+              to see. Happy Birthday to my favorite person in the cosmos!
+            </div>
+            <div class="wish-signature">— to the moon &amp; back</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== INTERACTIVE GREETING CARD ===== -->
+  <section class="birthday-card-section" id="greeting-card-section">
+    <div class="section-title reveal">
+      <h2 class="gradient-text">A Special Card For You</h2>
+      <p>Click to open your birthday card 💌</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="greeting-card-wrapper reveal reveal-delay-2" id="greetingCardWrapper">
+      <div class="greeting-card" id="greetingCard">
+        <!-- Inside of card (visible when opened) -->
+        <div class="greeting-card-inside">
+          <div class="inside-emoji">🎉💖🎂</div>
+          <div class="inside-message">
+            Happy Birthday to the one who makes my heart skip a beat 
+            every single day. You are my sunshine, my moonlight, 
+            and every beautiful thing in between. 
+            Here's to another year of loving you!
+          </div>
+          <div class="inside-footer">With all my love, forever &amp; always 💕</div>
+        </div>
+
+        <!-- Cover of card (folds open) -->
+        <div class="greeting-card-cover" id="greetingCardCover">
+          <div class="cover-emoji">🎁</div>
+          <div class="cover-title">Happy Birthday!</div>
+          <div class="cover-subtitle">A card made with love</div>
+          <div class="cover-hint">✨ Click to open ✨</div>
+        </div>
+
+        <!-- Sparkles container -->
+        <div class="card-sparkles" id="cardSparkles"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WRITE YOUR WISH SECTION ===== -->
+  <section class="wish-section" id="wish-section">
+    <div class="section-title reveal">
+      <h2 class="gradient-text">Write Your Wish</h2>
+      <p>Leave a heartfelt birthday message below ✍️</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="wish-form-container reveal reveal-delay-1">
+      <div class="wish-form">
+        <label for="wishText">💌 Your Birthday Wish</label>
+        <textarea 
+          class="wish-textarea" 
+          id="wishText" 
+          placeholder="Write something beautiful... 'Wishing you a day as wonderful as you are!'"
+          maxlength="500"
+        ></textarea>
+        <input 
+          class="wish-name-input" 
+          id="wishName" 
+          type="text" 
+          placeholder="Your name (optional)" 
+          maxlength="50"
+        />
+        <div class="wish-submit-wrapper">
+          <button class="wish-submit-btn" id="wishSubmitBtn" onclick="submitWish()">
+            <span class="btn-sparkle">✨</span>
+            Send Your Wish
+            <span class="btn-sparkle">✨</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submitted wishes appear here -->
+    <div class="wish-bubbles-container" id="wishBubbles"></div>
+  </section>
+
+  <!-- ===========================
+       JAVASCRIPT
+       =========================== -->
+  <script>
+    // ==========================================
+    // 1. LOADER
+    // ==========================================
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1200);
+    });
+
+    // ==========================================
+    // 2. FLOATING HEARTS
+    // ==========================================
+    (function createFloatingHearts() {
+      const container = document.getElementById('floating-hearts');
+      const hearts = ['💕', '💖', '💗', '💝', '♥', '🩷', '🤍'];
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+        heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+        heart.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(heart);
+      }
+    })();
+
+    // ==========================================
+    // 3. PARTICLES CANVAS
+    // ==========================================
+    (function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let w, h;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * w;
+          this.y = Math.random() * h;
+          this.size = Math.random() * 2 + 0.5;
+          this.speedX = (Math.random() - 0.5) * 0.4;
+          this.speedY = (Math.random() - 0.5) * 0.4;
+          this.opacity = Math.random() * 0.5 + 0.1;
+          this.pulse = Math.random() * Math.PI * 2;
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.pulse += 0.02;
+          if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) this.reset();
+        }
+        draw() {
+          const o = this.opacity + Math.sin(this.pulse) * 0.15;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 160, 191, ${Math.max(0, o)})`;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => { p.update(); p.draw(); });
+
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(192, 132, 252, ${0.06 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ==========================================
+    // 4. SCROLL REVEAL
+    // ==========================================
+    (function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+
+    // ==========================================
+    // 5. NAVBAR SCROLL EFFECT
+    // ==========================================
+    (function initNavScroll() {
+      const nav = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.style.background = 'rgba(10, 6, 18, 0.95)';
+          nav.style.borderBottomColor = 'rgba(232, 160, 191, 0.15)';
+        } else {
+          nav.style.background = 'rgba(10, 6, 18, 0.8)';
+          nav.style.borderBottomColor = 'rgba(255, 255, 255, 0.05)';
+        }
+      });
+    })();
+
+    // ==========================================
+    // 6. PAGE TRANSITION (nav links)
+    // ==========================================
+    document.querySelectorAll('.nav a:not(.active):not(.nav-logo)').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        const overlay = document.getElementById('page-transition');
+        overlay.classList.add('active');
+        setTimeout(() => { window.location.href = href; }, 500);
+      });
+    });
+
+    // ==========================================
+    // 7. GREETING CARD (3D book-open)
+    // ==========================================
+    (function initGreetingCard() {
+      const card = document.getElementById('greetingCard');
+      const cover = document.getElementById('greetingCardCover');
+      const sparklesContainer = document.getElementById('cardSparkles');
+      let isOpen = false;
+
+      cover.addEventListener('click', () => {
+        isOpen = !isOpen;
+        card.classList.toggle('opened', isOpen);
+
+        if (isOpen) {
+          // Trigger sparkle explosion
+          createCardSparkles(sparklesContainer);
+        }
+      });
+
+      // Also toggle on card inside click
+      card.querySelector('.greeting-card-inside').addEventListener('click', () => {
+        isOpen = !isOpen;
+        card.classList.toggle('opened', isOpen);
+      });
+
+      function createCardSparkles(container) {
+        const colors = ['#fbbf24', '#f472b6', '#c084fc', '#818cf8', '#ffffff', '#f5c6d0'];
+        for (let i = 0; i < 30; i++) {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'card-sparkle';
+          sparkle.style.left = Math.random() * 100 + '%';
+          sparkle.style.top = Math.random() * 100 + '%';
+          sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+          sparkle.style.width = (3 + Math.random() * 6) + 'px';
+          sparkle.style.height = sparkle.style.width;
+          sparkle.style.animation = `sparkleExpand ${0.6 + Math.random() * 1}s ease-out ${Math.random() * 0.5}s forwards`;
+          sparkle.style.boxShadow = `0 0 ${4 + Math.random() * 8}px ${sparkle.style.background}`;
+          container.appendChild(sparkle);
+
+          setTimeout(() => sparkle.remove(), 2000);
+        }
+      }
+    })();
+
+    // ==========================================
+    // 8. WISH SUBMISSION + CONFETTI
+    // ==========================================
+    function submitWish() {
+      const textarea = document.getElementById('wishText');
+      const nameInput = document.getElementById('wishName');
+      const text = textarea.value.trim();
+      const name = nameInput.value.trim() || 'Anonymous';
+
+      if (!text) {
+        textarea.style.borderColor = 'rgba(251, 113, 133, 0.6)';
+        textarea.style.boxShadow = '0 0 20px rgba(251, 113, 133, 0.15)';
+        textarea.setAttribute('placeholder', 'Please write your wish first... 💕');
+        setTimeout(() => {
+          textarea.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+          textarea.style.boxShadow = 'none';
+        }, 2000);
+        return;
+      }
+
+      // Create wish bubble
+      const bubblesContainer = document.getElementById('wishBubbles');
+      const bubble = document.createElement('div');
+      bubble.className = 'wish-bubble';
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      bubble.innerHTML = `
+        <div class="bubble-text">${escapeHtml(text)}</div>
+        <div class="bubble-author">💖 ${escapeHtml(name)}</div>
+        <div class="bubble-time">${timeStr}</div>
+      `;
+
+      bubblesContainer.insertBefore(bubble, bubblesContainer.firstChild);
+
+      // Clear form
+      textarea.value = '';
+      nameInput.value = '';
+
+      // Trigger confetti 🎉
+      launchConfetti();
+
+      // Floating emoji celebration
+      launchFloatingEmojis();
+
+      // Scroll to the bubble
+      setTimeout(() => {
+        bubble.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function launchConfetti() {
+      const colors = ['#e8a0bf', '#c084fc', '#fbbf24', '#f472b6', '#818cf8', '#fb7185', '#ffffff'];
+      const shapes = ['circle', 'rect'];
+
+      for (let i = 0; i < 80; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = color;
+        piece.style.width = (6 + Math.random() * 10) + 'px';
+        piece.style.height = shape === 'rect' ? (4 + Math.random() * 6) + 'px' : piece.style.width;
+        piece.style.borderRadius = shape === 'circle' ? '50%' : '2px';
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        piece.style.animationDelay = Math.random() * 0.5 + 's';
+        piece.style.boxShadow = `0 0 6px ${color}`;
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    function launchFloatingEmojis() {
+      const emojis = ['🎂', '🎉', '💖', '🎈', '🥳', '✨', '🎁', '💕'];
+      const btn = document.getElementById('wishSubmitBtn');
+      const rect = btn.getBoundingClientRect();
+
+      for (let i = 0; i < 8; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'floating-emoji-bubble';
+        emoji.textContent = emojis[i % emojis.length];
+        emoji.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 100) + 'px';
+        emoji.style.top = rect.top + 'px';
+        emoji.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+        emoji.style.animationDelay = (i * 0.1) + 's';
+
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Gallery 💕</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== PAGE-SPECIFIC STYLES ===== */
+
+    /* --- Hero --- */
+    .gallery-hero {
+      position: relative;
+      z-index: 1;
+      padding: 10rem 2rem 4rem;
+      text-align: center;
+    }
+    .gallery-hero h1 {
+      font-size: 3.8rem;
+      font-family: var(--font-display);
+      margin-bottom: 0.5rem;
+    }
+    .gallery-hero .subtitle {
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      color: var(--color-primary-light);
+      opacity: 0.85;
+    }
+
+    /* --- Section Headings --- */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .section-heading h2 {
+      font-size: 2.4rem;
+      font-family: var(--font-display);
+      margin-bottom: 0.4rem;
+    }
+    .section-heading p {
+      font-family: var(--font-script);
+      font-size: 1.15rem;
+      color: var(--color-text-muted);
+    }
+    .section-heading .line {
+      display: block;
+      width: 60px;
+      height: 3px;
+      margin: 1rem auto 0;
+      background: var(--gradient-main);
+      border-radius: 3px;
+    }
+
+    /* ========================
+       3D ROTATING PHOTO CUBE
+       ======================== */
+    .cube-section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 2rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cube-wrapper {
+      perspective: 1000px;
+      width: 300px;
+      height: 300px;
+      margin: 0 auto;
+      cursor: grab;
+    }
+    .cube-wrapper:active { cursor: grabbing; }
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: cubeRotate 18s linear infinite;
+      transition: transform 0.1s linear;
+    }
+    .cube-wrapper:hover .cube,
+    .cube-wrapper.dragging .cube {
+      animation-play-state: paused;
+    }
+    .cube-face {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 0 30px rgba(232,160,191,0.25), inset 0 0 40px rgba(0,0,0,0.3);
+      backface-visibility: visible;
+    }
+    .cube-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cube-face--front  { transform: rotateY(0deg)   translateZ(150px); }
+    .cube-face--right  { transform: rotateY(90deg)  translateZ(150px); }
+    .cube-face--back   { transform: rotateY(180deg) translateZ(150px); }
+    .cube-face--left   { transform: rotateY(-90deg) translateZ(150px); }
+    .cube-face--top    { transform: rotateX(90deg)  translateZ(150px); }
+    .cube-face--bottom { transform: rotateX(-90deg) translateZ(150px); }
+
+    @keyframes cubeRotate {
+      0%   { transform: rotateX(-15deg) rotateY(0deg); }
+      25%  { transform: rotateX(10deg)  rotateY(90deg); }
+      50%  { transform: rotateX(-5deg)  rotateY(180deg); }
+      75%  { transform: rotateX(15deg)  rotateY(270deg); }
+      100% { transform: rotateX(-15deg) rotateY(360deg); }
+    }
+
+    .cube-hint {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+    .cube-hint span { opacity: 0.6; }
+
+    /* ==========================
+       MASONRY PHOTO GRID
+       ========================== */
+    .masonry-section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 2rem 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .masonry-grid {
+      columns: 3;
+      column-gap: 1.5rem;
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      perspective: 800px;
+    }
+    .masonry-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--color-glass);
+      border: 1px solid var(--color-glass-border);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(.25,.46,.45,.94),
+                  box-shadow 0.5s ease;
+    }
+    .masonry-card:hover {
+      box-shadow: 0 20px 60px rgba(232,160,191,0.35), 0 0 40px rgba(192,132,252,0.2);
+    }
+    .masonry-card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .masonry-card:hover img {
+      transform: scale(1.08);
+    }
+    .masonry-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.8rem 1.2rem 1rem;
+      background: linear-gradient(transparent, rgba(10,6,18,0.92));
+      transform: translateY(100%);
+      transition: transform 0.45s cubic-bezier(.25,.46,.45,.94);
+    }
+    .masonry-card:hover .masonry-caption {
+      transform: translateY(0);
+    }
+    .masonry-caption h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--color-primary-light);
+      margin-bottom: 0.2rem;
+    }
+    .masonry-caption p {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(5,2,10,0.92);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      cursor: zoom-out;
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox img {
+      max-width: 85vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 0 80px rgba(232,160,191,0.4), 0 0 200px rgba(192,132,252,0.15);
+      transform: scale(0.7);
+      transition: transform 0.5s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .lightbox.active img {
+      transform: scale(1);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-size: 2.2rem;
+      color: var(--color-text);
+      cursor: pointer;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: var(--transition-smooth);
+    }
+    .lightbox-close:hover {
+      background: rgba(232,160,191,0.25);
+      transform: rotate(90deg);
+    }
+
+    /* ========================
+       FILM STRIP SECTION
+       ======================== */
+    .filmstrip-section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 0 6rem;
+      overflow: hidden;
+    }
+    .filmstrip-track {
+      display: flex;
+      gap: 0;
+      animation: filmScroll 25s linear infinite;
+      width: max-content;
+    }
+    .filmstrip-track:hover {
+      animation-play-state: paused;
+    }
+    .filmstrip-frame {
+      flex-shrink: 0;
+      width: 220px;
+      background: #1a1a1a;
+      border: 3px solid #333;
+      border-radius: 4px;
+      padding: 10px 10px 28px;
+      position: relative;
+      margin: 0 4px;
+      transition: transform 0.3s ease;
+    }
+    .filmstrip-frame:hover {
+      transform: scale(1.08) translateY(-8px);
+      z-index: 5;
+    }
+    /* Film perforations */
+    .filmstrip-frame::before,
+    .filmstrip-frame::after {
+      content: '⬤  ⬤  ⬤  ⬤  ⬤';
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 5px;
+      letter-spacing: 8px;
+      color: #444;
+      pointer-events: none;
+    }
+    .filmstrip-frame::before { top: 2px; }
+    .filmstrip-frame::after  { bottom: 8px; }
+    .filmstrip-frame img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    .filmstrip-label {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      color: #666;
+      font-family: 'Courier New', monospace;
+      white-space: nowrap;
+    }
+    @keyframes filmScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Film strip borders (horizontal lines) */
+    .filmstrip-border {
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        #333 0px, #333 18px,
+        transparent 18px, transparent 22px
+      );
+      margin: 0.5rem 0;
+    }
+
+    /* ==========================
+       POLAROID WALL
+       ========================== */
+    .polaroid-section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 2rem 8rem;
+    }
+    .polaroid-wall {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      height: 700px;
+      margin: 0 auto;
+    }
+    .polaroid {
+      position: absolute;
+      width: 220px;
+      background: #faf8f5;
+      padding: 12px 12px 48px;
+      border-radius: 3px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.25);
+      cursor: grab;
+      user-select: none;
+      transition: box-shadow 0.3s ease, transform 0.15s ease;
+      z-index: 2;
+    }
+    .polaroid:active {
+      cursor: grabbing;
+    }
+    .polaroid:hover {
+      z-index: 10;
+      box-shadow: 0 20px 60px rgba(232,160,191,0.4), 0 8px 30px rgba(0,0,0,0.5);
+      transform: scale(1.06) translateY(-8px) !important;
+    }
+    .polaroid.dragging {
+      z-index: 100;
+      box-shadow: 0 30px 80px rgba(232,160,191,0.5), 0 15px 40px rgba(0,0,0,0.6);
+      transition: box-shadow 0.2s ease;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 0.95rem;
+      color: #555;
+    }
+    .polaroid-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 60px;
+      height: 22px;
+      background: rgba(255,235,180,0.6);
+      border-radius: 2px;
+      z-index: 3;
+    }
+
+    /* ===========================
+       RESPONSIVE OVERRIDES
+       =========================== */
+    @media (max-width: 1024px) {
+      .masonry-grid { columns: 2; }
+      .polaroid-wall { height: 600px; }
+      .polaroid { width: 180px; }
+      .polaroid img { height: 160px; }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-hero h1 { font-size: 2.6rem; }
+      .gallery-hero .subtitle { font-size: 1.2rem; }
+      .cube-wrapper { width: 220px; height: 220px; }
+      .cube-face { width: 220px; height: 220px; }
+      .cube-face--front  { transform: rotateY(0deg)   translateZ(110px); }
+      .cube-face--right  { transform: rotateY(90deg)  translateZ(110px); }
+      .cube-face--back   { transform: rotateY(180deg) translateZ(110px); }
+      .cube-face--left   { transform: rotateY(-90deg) translateZ(110px); }
+      .cube-face--top    { transform: rotateX(90deg)  translateZ(110px); }
+      .cube-face--bottom { transform: rotateX(-90deg) translateZ(110px); }
+      .masonry-grid { columns: 1; max-width: 500px; margin: 0 auto; }
+      .filmstrip-frame { width: 170px; }
+      .filmstrip-frame img { height: 110px; }
+      .polaroid-wall { height: 900px; }
+      .polaroid { width: 160px; padding: 8px 8px 40px; }
+      .polaroid img { height: 140px; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-hero { padding: 8rem 1rem 3rem; }
+      .gallery-hero h1 { font-size: 2rem; }
+      .cube-wrapper { width: 180px; height: 180px; }
+      .cube-face { width: 180px; height: 180px; }
+      .cube-face--front  { transform: rotateY(0deg)   translateZ(90px); }
+      .cube-face--right  { transform: rotateY(90deg)  translateZ(90px); }
+      .cube-face--back   { transform: rotateY(180deg) translateZ(90px); }
+      .cube-face--left   { transform: rotateY(-90deg) translateZ(90px); }
+      .cube-face--top    { transform: rotateX(90deg)  translateZ(90px); }
+      .cube-face--bottom { transform: rotateX(-90deg) translateZ(90px); }
+      .polaroid-wall { height: 1100px; }
+      .polaroid { width: 140px; padding: 6px 6px 36px; }
+      .polaroid img { height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div class="loader" id="loader">
+    <div class="loader-heart">💖</div>
+    <div class="loader-text">Loading our moments…</div>
+  </div>
+
+  <!-- ===== PAGE TRANSITION ===== -->
+  <div class="page-transition" id="page-transition"></div>
+
+  <!-- ===== BACKGROUND ELEMENTS ===== -->
+  <canvas id="particles-canvas"></canvas>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <div class="floating-hearts" id="floating-hearts"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">💕 Forever</a>
+    <a href="index.html">Home</a>
+    <a href="wishes.html">Wishes</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="memories.html">Memories</a>
+    <a href="surprise.html">Surprise</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="gallery-hero reveal">
+    <h1 class="gradient-text">Our Beautiful Moments</h1>
+    <p class="subtitle">Every picture tells our story ✨</p>
+  </header>
+
+  <!-- ===== 3D ROTATING CUBE ===== -->
+  <section class="cube-section">
+    <div class="section-heading reveal">
+      <h2 class="gradient-text">Memory Cube</h2>
+      <p>Spin through our cherished snapshots</p>
+      <span class="line"></span>
+    </div>
+    <div class="cube-wrapper reveal" id="cube-wrapper">
+      <div class="cube" id="cube">
+        <div class="cube-face cube-face--front"><img src="images/cake.png" alt="Cake" /></div>
+        <div class="cube-face cube-face--right"><img src="images/flowers.png" alt="Flowers" /></div>
+        <div class="cube-face cube-face--back"><img src="images/gifts.png" alt="Gifts" /></div>
+        <div class="cube-face cube-face--left"><img src="images/sunset.png" alt="Sunset" /></div>
+        <div class="cube-face cube-face--top"><img src="images/celebration.png" alt="Celebration" /></div>
+        <div class="cube-face cube-face--bottom"><img src="images/starry.png" alt="Starry Night" /></div>
+      </div>
+    </div>
+    <p class="cube-hint reveal"><span>🖱️ Drag to rotate • Hover to pause</span></p>
+  </section>
+
+  <!-- ===== MASONRY PHOTO GRID ===== -->
+  <section class="masonry-section">
+    <div class="section-heading reveal">
+      <h2 class="gradient-text">Photo Gallery</h2>
+      <p>Click any photo to see it up close</p>
+      <span class="line"></span>
+    </div>
+    <div class="masonry-grid">
+      <div class="masonry-item reveal">
+        <div class="masonry-card" data-lightbox="images/sunset.png">
+          <img src="images/sunset.png" alt="Sunset" />
+          <div class="masonry-caption">
+            <h4>Golden Sunsets</h4>
+            <p>Painted skies just for us</p>
+          </div>
+        </div>
+      </div>
+      <div class="masonry-item reveal reveal-delay-1">
+        <div class="masonry-card" data-lightbox="images/flowers.png">
+          <img src="images/flowers.png" alt="Flowers" />
+          <div class="masonry-caption">
+            <h4>Blooming Love</h4>
+            <p>Flowers that speak our hearts</p>
+          </div>
+        </div>
+      </div>
+      <div class="masonry-item reveal reveal-delay-2">
+        <div class="masonry-card" data-lightbox="images/cake.png">
+          <img src="images/cake.png" alt="Cake" />
+          <div class="masonry-caption">
+            <h4>Sweet Celebrations</h4>
+            <p>Every bite full of love</p>
+          </div>
+        </div>
+      </div>
+      <div class="masonry-item reveal reveal-delay-1">
+        <div class="masonry-card" data-lightbox="images/celebration.png">
+          <img src="images/celebration.png" alt="Celebration" />
+          <div class="masonry-caption">
+            <h4>Joyful Moments</h4>
+            <p>Celebrating every heartbeat</p>
+          </div>
+        </div>
+      </div>
+      <div class="masonry-item reveal reveal-delay-2">
+        <div class="masonry-card" data-lightbox="images/starry.png">
+          <img src="images/starry.png" alt="Starry Night" />
+          <div class="masonry-caption">
+            <h4>Under the Stars</h4>
+            <p>Wishing on every star for you</p>
+          </div>
+        </div>
+      </div>
+      <div class="masonry-item reveal reveal-delay-3">
+        <div class="masonry-card" data-lightbox="images/gifts.png">
+          <img src="images/gifts.png" alt="Gifts" />
+          <div class="masonry-caption">
+            <h4>Wrapped in Love</h4>
+            <p>The best gift is you</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">✕</span>
+    <img id="lightbox-img" src="" alt="Full View" />
+  </div>
+
+  <!-- ===== FILM STRIP ===== -->
+  <section class="filmstrip-section">
+    <div class="section-heading reveal" style="padding:0 2rem;">
+      <h2 class="gradient-text">Film Reel</h2>
+      <p>A cinematic scroll through our love story</p>
+      <span class="line"></span>
+    </div>
+    <div class="filmstrip-border"></div>
+    <div class="filmstrip-track" id="filmstrip-track">
+      <!-- Set 1 -->
+      <div class="filmstrip-frame"><img src="images/cake.png" alt="Cake" /><span class="filmstrip-label">FRAME 001</span></div>
+      <div class="filmstrip-frame"><img src="images/flowers.png" alt="Flowers" /><span class="filmstrip-label">FRAME 002</span></div>
+      <div class="filmstrip-frame"><img src="images/sunset.png" alt="Sunset" /><span class="filmstrip-label">FRAME 003</span></div>
+      <div class="filmstrip-frame"><img src="images/gifts.png" alt="Gifts" /><span class="filmstrip-label">FRAME 004</span></div>
+      <div class="filmstrip-frame"><img src="images/celebration.png" alt="Celebration" /><span class="filmstrip-label">FRAME 005</span></div>
+      <div class="filmstrip-frame"><img src="images/starry.png" alt="Starry" /><span class="filmstrip-label">FRAME 006</span></div>
+      <!-- Set 2 (duplicate for infinite scroll) -->
+      <div class="filmstrip-frame"><img src="images/cake.png" alt="Cake" /><span class="filmstrip-label">FRAME 007</span></div>
+      <div class="filmstrip-frame"><img src="images/flowers.png" alt="Flowers" /><span class="filmstrip-label">FRAME 008</span></div>
+      <div class="filmstrip-frame"><img src="images/sunset.png" alt="Sunset" /><span class="filmstrip-label">FRAME 009</span></div>
+      <div class="filmstrip-frame"><img src="images/gifts.png" alt="Gifts" /><span class="filmstrip-label">FRAME 010</span></div>
+      <div class="filmstrip-frame"><img src="images/celebration.png" alt="Celebration" /><span class="filmstrip-label">FRAME 011</span></div>
+      <div class="filmstrip-frame"><img src="images/starry.png" alt="Starry" /><span class="filmstrip-label">FRAME 012</span></div>
+    </div>
+    <div class="filmstrip-border"></div>
+  </section>
+
+  <!-- ===== POLAROID WALL ===== -->
+  <section class="polaroid-section">
+    <div class="section-heading reveal" style="padding:0 2rem;">
+      <h2 class="gradient-text">Polaroid Wall</h2>
+      <p>Drag them around — make it yours 💌</p>
+      <span class="line"></span>
+    </div>
+    <div class="polaroid-wall" id="polaroid-wall">
+      <div class="polaroid" style="left:5%; top:8%; transform:rotate(-6deg);" data-rotation="-6">
+        <div class="polaroid-tape"></div>
+        <img src="images/sunset.png" alt="Sunset" />
+        <div class="polaroid-caption">Golden hour 🌅</div>
+      </div>
+      <div class="polaroid" style="left:32%; top:3%; transform:rotate(4deg);" data-rotation="4">
+        <div class="polaroid-tape"></div>
+        <img src="images/cake.png" alt="Cake" />
+        <div class="polaroid-caption">Sweet moments 🎂</div>
+      </div>
+      <div class="polaroid" style="left:60%; top:10%; transform:rotate(-3deg);" data-rotation="-3">
+        <div class="polaroid-tape"></div>
+        <img src="images/flowers.png" alt="Flowers" />
+        <div class="polaroid-caption">Blooming love 🌸</div>
+      </div>
+      <div class="polaroid" style="left:10%; top:50%; transform:rotate(5deg);" data-rotation="5">
+        <div class="polaroid-tape"></div>
+        <img src="images/gifts.png" alt="Gifts" />
+        <div class="polaroid-caption">Surprises! 🎁</div>
+      </div>
+      <div class="polaroid" style="left:42%; top:48%; transform:rotate(-7deg);" data-rotation="-7">
+        <div class="polaroid-tape"></div>
+        <img src="images/celebration.png" alt="Celebration" />
+        <div class="polaroid-caption">Celebrate us 🎉</div>
+      </div>
+      <div class="polaroid" style="left:70%; top:45%; transform:rotate(3deg);" data-rotation="3">
+        <div class="polaroid-tape"></div>
+        <img src="images/starry.png" alt="Starry" />
+        <div class="polaroid-caption">Starry dreams ✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="position:relative;z-index:1;text-align:center;padding:3rem 2rem 2rem;border-top:1px solid rgba(255,255,255,0.06);">
+    <p style="font-family:var(--font-script);font-size:1.3rem;color:var(--color-primary-light);">Every photo is a love letter 💕</p>
+    <p style="font-size:0.75rem;color:var(--color-text-muted);margin-top:0.8rem;">Made with love, for the one I adore</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    /* =====================
+       LOADER
+       ===================== */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1200);
+    });
+
+    /* =====================
+       PAGE TRANSITIONS
+       ===================== */
+    document.querySelectorAll('.nav a:not(.nav-logo)').forEach(link => {
+      link.addEventListener('click', function(e) {
+        if (this.getAttribute('href') === 'gallery.html') return;
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        const transition = document.getElementById('page-transition');
+        transition.classList.add('active');
+        setTimeout(() => { window.location.href = href; }, 500);
+      });
+    });
+
+    /* =====================
+       FLOATING HEARTS
+       ===================== */
+    (function createHearts() {
+      const container = document.getElementById('floating-hearts');
+      const hearts = ['💕', '💖', '💗', '💝', '🌸', '✨', '🩷'];
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+        heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+        heart.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(heart);
+      }
+    })();
+
+    /* =====================
+       PARTICLES CANVAS
+       ===================== */
+    (function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      class Particle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = Math.random() * w;
+          this.y = Math.random() * h;
+          this.r = Math.random() * 2 + 0.5;
+          this.dx = (Math.random() - 0.5) * 0.4;
+          this.dy = (Math.random() - 0.5) * 0.4;
+          this.alpha = Math.random() * 0.5 + 0.15;
+          const colors = ['232,160,191', '192,132,252', '251,191,36', '251,113,133'];
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+        }
+        update() {
+          this.x += this.dx;
+          this.y += this.dy;
+          if (this.x < 0 || this.x > w) this.dx *= -1;
+          if (this.y < 0 || this.y > h) this.dy *= -1;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < 70; i++) particles.push(new Particle());
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => { p.update(); p.draw(); });
+        // Draw connecting lines
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(232,160,191,${0.06 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    /* =====================
+       3D CUBE DRAG
+       ===================== */
+    (function initCubeDrag() {
+      const wrapper = document.getElementById('cube-wrapper');
+      const cube = document.getElementById('cube');
+      let isDragging = false;
+      let startX, startY, rotX = -15, rotY = 0;
+
+      function getAnimRotation() {
+        const st = getComputedStyle(cube);
+        const matrix = st.transform;
+        return { x: rotX, y: rotY };
+      }
+
+      wrapper.addEventListener('mousedown', e => {
+        isDragging = true;
+        wrapper.classList.add('dragging');
+        startX = e.clientX;
+        startY = e.clientY;
+        // Get current animated rotation
+        const st = getComputedStyle(cube);
+        const tr = st.transform;
+        cube.style.animation = 'none';
+        e.preventDefault();
+      });
+
+      document.addEventListener('mousemove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        rotY += dx * 0.5;
+        rotX -= dy * 0.5;
+        cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          wrapper.classList.remove('dragging');
+          // Resume animation after a short delay
+          setTimeout(() => {
+            cube.style.animation = '';
+            cube.style.transform = '';
+          }, 2000);
+        }
+      });
+
+      // Touch support
+      wrapper.addEventListener('touchstart', e => {
+        isDragging = true;
+        wrapper.classList.add('dragging');
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        cube.style.animation = 'none';
+      }, { passive: true });
+
+      wrapper.addEventListener('touchmove', e => {
+        if (!isDragging) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        rotY += dx * 0.5;
+        rotX -= dy * 0.5;
+        cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      wrapper.addEventListener('touchend', () => {
+        isDragging = false;
+        wrapper.classList.remove('dragging');
+        setTimeout(() => {
+          cube.style.animation = '';
+          cube.style.transform = '';
+        }, 2000);
+      });
+    })();
+
+    /* =====================
+       MASONRY 3D TILT
+       ===================== */
+    document.querySelectorAll('.masonry-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -10;
+        const rotateY = ((x - centerX) / centerX) * 10;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
+      });
+    });
+
+    /* =====================
+       LIGHTBOX
+       ===================== */
+    (function initLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.masonry-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const src = card.getAttribute('data-lightbox');
+          lightboxImg.src = src;
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      lightboxClose.addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    })();
+
+    /* =====================
+       POLAROID DRAG
+       ===================== */
+    (function initPolaroidDrag() {
+      const polaroids = document.querySelectorAll('.polaroid');
+      let active = null, offsetX, offsetY, highestZ = 100;
+
+      function onStart(e) {
+        active = e.currentTarget;
+        active.classList.add('dragging');
+        highestZ++;
+        active.style.zIndex = highestZ;
+
+        const rect = active.getBoundingClientRect();
+        const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+        offsetX = clientX - rect.left;
+        offsetY = clientY - rect.top;
+      }
+
+      function onMove(e) {
+        if (!active) return;
+        e.preventDefault();
+        const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+
+        const wall = document.getElementById('polaroid-wall');
+        const wallRect = wall.getBoundingClientRect();
+        let newX = clientX - wallRect.left - offsetX;
+        let newY = clientY - wallRect.top - offsetY;
+
+        // Clamp within the wall
+        newX = Math.max(0, Math.min(newX, wallRect.width - active.offsetWidth));
+        newY = Math.max(0, Math.min(newY, wallRect.height - active.offsetHeight));
+
+        const rot = active.getAttribute('data-rotation') || 0;
+        active.style.left = newX + 'px';
+        active.style.top = newY + 'px';
+        active.style.transform = `rotate(${rot}deg) scale(1.04)`;
+      }
+
+      function onEnd() {
+        if (active) {
+          active.classList.remove('dragging');
+          const rot = active.getAttribute('data-rotation') || 0;
+          active.style.transform = `rotate(${rot}deg)`;
+          active = null;
+        }
+      }
+
+      polaroids.forEach(p => {
+        p.addEventListener('mousedown', onStart);
+        p.addEventListener('touchstart', onStart, { passive: true });
+      });
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('touchmove', onMove, { passive: false });
+      document.addEventListener('mouseup', onEnd);
+      document.addEventListener('touchend', onEnd);
+    })();
+
+    /* =====================
+       SCROLL REVEAL
+       ===================== */
+    (function initReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(el => observer.observe(el));
+    })();
+
+    /* =====================
+       NAV SCROLL EFFECT
+       ===================== */
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(10, 6, 18, 0.95)';
+        nav.style.borderBottomColor = 'rgba(232,160,191,0.15)';
+      } else {
+        nav.style.background = 'rgba(10, 6, 18, 0.8)';
+        nav.style.borderBottomColor = 'rgba(255,255,255,0.05)';
+      }
+    });
+  </script>
+</body>
+</html>
